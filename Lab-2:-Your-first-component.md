@@ -43,21 +43,27 @@ Next, change the template of the component (`src/app/button/button.component.htm
 To test if this property is accessible in Storybook, add the following code to your `src/app/button/button.stories.ts` file:
 
 ```diff
-import {storiesOf} from '@storybook/angular';
 import {ButtonComponent} from './button.component';
 
-storiesOf('Components | Button', module)
-  .add('Default', () => ({
-    component: ButtonComponent,
-+    props: {
-+      label: 'Submit'
-+    }
-  }));
+const Template = (args: ButtonComponent) => ({
+  component: ButtonComponent,
++  props: args
+});
+
+export default {
+  title: 'Components/Button'
+};
+
+export const Default = Template.bind({});
+
++ Default.args = {
++   label: 'Submit'
++ };
 ```
 
 # Self-check
 
-- [x] In Storybook, you should now see an additional story `Component | Button`.
+- [x] In Storybook, you should now see an additional story `Component / Button`.
 - [x] In Storybook, the button component should display the label `Submit`
 
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. need the solution, you can reset it by typing executing `git reset --hard origin/lab-2`_
