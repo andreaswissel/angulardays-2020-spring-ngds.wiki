@@ -158,6 +158,6 @@ Default.argTypes = {
 
 - [x] in Storybook, you should see two new controls named `Background Color` and `Font Size`
 
-[[lab-4-button-w-knob.png]]
+[[lab-4-finished.png]]
 
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. need the solution, you can reset it by typing executing `git reset --hard origin/lab-4`_
