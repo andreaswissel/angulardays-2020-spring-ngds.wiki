@@ -61,6 +61,8 @@ export const Default = Template.bind({});
 + };
 ```
 
+[[lab-2-solution.png]]
+
 # Self-check
 
 - [x] In Storybook, you should now see an additional story `Component / Button`.
