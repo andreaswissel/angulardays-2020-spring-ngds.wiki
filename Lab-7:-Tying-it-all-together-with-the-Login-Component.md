@@ -4,31 +4,6 @@ It's time for the final sprint! By now, we've successfully implemented quite a f
 
 ## Labs
 
-- [x] Due to a Storybook bug in the version we are using, please adjust the `.storybook/tsconfig.json` file as follows:
-
-```diff
-{
-  "extends": "../tsconfig.app.json",
-  "compilerOptions": {
-    "types": [
-      "node"
-    ],
-+    "emitDecoratorMetadata": true
-  },
-  "exclude": [
-    "../src/test.ts",
-    "../src/**/*.spec.ts",
-    "../projects/**/*.spec.ts"
-  ],
-  "include": [
-    "../src/**/*",
-    "../projects/**/*"
-  ],
-  "files": [
-    "./typings.d.ts"
-  ]
-}
-```
 - [x] adjust the input
 
 Let’s add a possibility to read the text from our input boxes. Adjust the template (`src/app/input/input.component.html`) as follows:
@@ -73,6 +48,9 @@ export class InputComponent implements OnInit {
 ```sh
 ng g @ngx-storybook/schematics:c login
 ```
+
+_Hint: If you're seeing errors concerning components not being available, make that their respective module export
+those components. For example, the ButtonModule needs to export ButtonComponent._
 
 - [x] add a login service
 
@@ -172,22 +150,24 @@ In the HTML template (`src/app/login/login.component.html`), add the form group,
 Next, implement the story. Instead of providing the actual implementation, pass the mock implementation to the component in the `moduleMetadata` decorator.
 
 ```ts
-import {moduleMetadata, storiesOf} from '@storybook/angular';
 import {LoginComponent} from './login.component';
+import {ButtonModule} from '../button/button.module';
 import {FormGroupModule} from '../form-group/form-group.module';
 import {InputModule} from '../input/input.module';
-import {ButtonModule} from '../button/button.module';
-import {LoginService} from './login.service';
-import {MockLoginService} from './mocks/mock-login.service';
+import {moduleMetadata} from '@storybook/angular';
 
-storiesOf('Components | Login', module)
-  .addDecorator(moduleMetadata({
-    imports: [FormGroupModule, InputModule, ButtonModule],
-    providers: [{ provide: LoginService, useClass: MockLoginService }]
-  }))
-  .add('Default', () => ({
-    component: LoginComponent,
-  }));
+export default {
+  title: 'Components/Login',
+  decorators: [
+    moduleMetadata({
+      imports: [InputModule, FormGroupModule, ButtonModule]
+    })
+  ]
+};
+
+export const Default = () => ({
+  component: LoginComponent
+});
 ```
 
 _Note: You may use the same mock implementation for unit tests._ 
