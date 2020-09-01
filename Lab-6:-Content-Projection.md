@@ -26,45 +26,51 @@ ng g @ngx-storybook/schematics:c input
 
 _Alternatively, you can skip this step by copying the following styles and paste them into `src/app/input/input.component.scss`._
 
-<details><summary>View solution</summary>
-```scss
-:host {
-  display: flex;
-  flex-direction: column;
-  font-family: "SF Pro Display", Helvetica, Arial, sans-serif;
-  font-size: 13px;
-  line-height: 16px;
-}
-
-label {
-  font-weight: 600;
-  color: #041C31;
-  margin-bottom: 8px;
-}
-
-input {
-  border: 1px solid #E4E8F3;
-  box-sizing: border-box;
-  border-radius: 10px;
-  padding: 12px;
-  outline: none;
-}
-
-::placeholder {
-  color: #9BA1B4;
-  opacity: 1;
-}
-```
+<details>
+    <summary>View solution</summary>
+    <p>
+        ```scss
+           :host {
+             display: flex;
+             flex-direction: column;
+             font-family: "SF Pro Display", Helvetica, Arial, sans-serif;
+             font-size: 13px;
+             line-height: 16px;
+           }
+           
+           label {
+             font-weight: 600;
+             color: #041C31;
+             margin-bottom: 8px;
+           }
+           
+           input {
+             border: 1px solid #E4E8F3;
+             box-sizing: border-box;
+             border-radius: 10px;
+             padding: 12px;
+             outline: none;
+           }
+           
+           ::placeholder {
+             color: #9BA1B4;
+             opacity: 1;
+           }
+        ```
+   </p>
 </details>
 
 - [x] Furthermore, try to add your on story with controls for this component. 
 
 _Again, you're able to skip this step by copying the following code:_
 
-<details><summary>View solution</summary>
-```
-
-```
+<details>
+    <summary>View solution</summary>
+    <p>
+    ```
+    export default
+    ```
+    </p>
 </details>
 
 ### The Form Group Component
