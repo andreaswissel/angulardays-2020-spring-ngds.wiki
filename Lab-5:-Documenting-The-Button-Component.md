@@ -42,6 +42,9 @@ export default {
 };
 ``` 
 
+_Hint: Storybook might get confused if there's multiple documented components with the same name. 
+If you're facing weird behaviour, try to delete the `src/stories` folder._ 
+
 - [x] as for the last step of this lab, let's add some actual documentation to our component:
 
 ```diff
