@@ -1,8 +1,73 @@
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-5`_
 
-Now that we've seen basic components, styling, and knobs, we are ready to use some more advanced techniques with Storybook. In this lab, we will create a container component that uses the `<ng-content>` element to project content. The component we will be creating is a form group, whose sole purpose is to layout it's contents.
+Next, let’s gain some more practical experience in dealing with components, stories, and knobs.
 
-## Labs
+## Lab
+
+### The Input Component
+
+- [x] Run the following command.
+
+```sh
+ng g @ngx-storybook/schematics:c input
+```
+
+- [x] Add three `@Input()` properties to the `InputComponent` class (`src/app/input/input.component.ts`)
+  - `label` of type `string`
+  - `placeholder` of type `string`
+  - `type` of type `'text' | 'password' | 'email'`
+
+- [x] Add a label (`<label>`) and input field (`<input>`) to the HTML template of the `InputComponent` (`src/app/input/input.component.html`).
+  - Bind the content of the `label` element to the `label` input property.
+  - Bind the `type` attribute of the `input` element to the `type` input property.
+  - Bind the `placeholder` attribute of the `placeholder` element to the `placeholder` input property.
+
+- [x] Try to style input component on your own by extracting the styles from Figma. Let's see if you can apply your newly acquired skills already!
+
+_Alternatively, you can skip this step by copying the following styles and paste them into `src/app/input/input.component.scss`._
+
+<details><summary>View solution</summary>
+```scss
+:host {
+  display: flex;
+  flex-direction: column;
+  font-family: "SF Pro Display", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+label {
+  font-weight: 600;
+  color: #041C31;
+  margin-bottom: 8px;
+}
+
+input {
+  border: 1px solid #E4E8F3;
+  box-sizing: border-box;
+  border-radius: 10px;
+  padding: 12px;
+  outline: none;
+}
+
+::placeholder {
+  color: #9BA1B4;
+  opacity: 1;
+}
+```
+</details>
+
+- [x] Furthermore, try to add your on story with controls for this component. 
+
+_Again, you're able to skip this step by copying the following code:_
+
+<details><summary>View solution</summary>
+```
+
+```
+</details>
+
+### The Form Group Component
 
 - [x] generate a new component with the Angular CLI:
 
@@ -60,7 +125,9 @@ In Storybook, you should now see an unstyled legend-element with the test bindin
 
 - [x] add a grid container for the projected content
 
-To layout the projected content, we will add a container element to our component, which creates a CSS grid. Let’s start with the input properties for the component. The component should accept a numerical `columns` value and provide a string representing the correct value for the `grid-template-columns` property.
+To layout the projected content, we will add a container element to our component, which creates a CSS grid. 
+Let’s start with the input properties for the component. The component should accept a numerical `columns` 
+value and provide a string representing the correct value for the `grid-template-columns` property.
 First of all, let’s add an input binding for the `columns` value in `src/app/form-group/form-group.component.ts`:
 
 ```ts
@@ -92,7 +159,7 @@ The container template should contain the form group and some projected content.
 _Hint: As we use other components in the template, we need to import their respective modules first._
 
 ```diff
-storiesOf('Components | FormGroup', module)
+storiesOf('Components/FormGroup', module)
 +  .addDecorator(moduleMetadata({
 +    imports: [FormGroupModule, InputModule]
 +  }))
