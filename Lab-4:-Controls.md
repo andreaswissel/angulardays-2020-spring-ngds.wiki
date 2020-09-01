@@ -38,7 +38,8 @@ Storybook will try and infer the control types from the default value given here
 at how this turns out. Before we do that, though, let's define these inputs on the component itself.
 
 - [x] open up `src/app/button/button.component.ts` and add input bindings for `bgColor` and `fontSize`:
-```
+
+```diff
 @Component({
   selector: 'app-button',
   templateUrl: './button.component.html',
@@ -60,7 +61,7 @@ export class ButtonComponent implements OnInit {
 - [x] lastly, make the required additions in the template file. Open up `src/app/button/button.component.html` and add the 
 following contents:
 
-```
+```diff
 - <button>{{ label }}</button>
 + <button [ngStyle]="{ 'background-color': bgColor, 'font-size': fontSize + 'px' }">{{ label }}</button>
 ```
@@ -74,7 +75,7 @@ This is why we need the `argTypes` object, to specify control types ourselves.
 
 - [x] Once again, go to `src/app/button/button.component.ts` and edit the contents as follows:
 
-```
+```diff
 import {ButtonComponent} from './button.component';
 
 const Template = (args: ButtonComponent) => ({
@@ -117,7 +118,7 @@ to make everything more readable.
 
 - [x] Staying in the same file, let's modify `argTypes` one last time:
 
-```
+```diff
 import {ButtonComponent} from './button.component';
 
 const Template = (args: ButtonComponent) => ({

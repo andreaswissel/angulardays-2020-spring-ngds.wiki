@@ -12,7 +12,7 @@ npm i --save-dev @storybook/addon-docs
 
 After that, step into `.storybook/main.js`, the main Storybook configuration file and add the following line:
 
-```
+```diff
 module.exports = {
   "stories": [
     "../src/**/*.stories.mdx",
@@ -35,7 +35,7 @@ the top of the component area.
 
 - [x] next, let's signify to Storybook, that this story is associated with a component by adding the following line:
 
-```
+```diff
 export default {
   title: 'Components/Button',
 +  component: ButtonComponent
@@ -44,7 +44,7 @@ export default {
 
 - [x] as for the last step of this lab, let's add some actual documentation to our component:
 
-```
+```diff
 import {Component, Input, OnInit} from '@angular/core';
 + /**
 + * Short description about the component.
