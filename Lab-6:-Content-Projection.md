@@ -1,6 +1,6 @@
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-5`_
 
-Next, let’s gain some more practical experience in dealing with components, stories, and knobs.
+Next, let’s gain some more practical experience in dealing with components, stories, and controls.
 
 ## Lab
 
@@ -61,19 +61,50 @@ _Alternatively, you can skip this step by copying the following styles and paste
 </p>
 </details>
 
-- [x] Furthermore, try to add your on story with controls for this component. 
+- [x] Furthermore, try to create your own story with controls for this component. 
 
 _Again, you're able to skip this step by copying the following code:_
 
 <details>
-    <summary>View solution</summary>
-    <p>
+<summary>View solution</summary>
+<p>
     
     ```
-    export default
+    import {InputComponent} from './input.component';
+    
+    export default {
+      title: 'Components/Input',
+      component: InputComponent
+    };
+    
+    const Template = (args: InputComponent) => ({
+      component: InputComponent,
+      props: args,
+    });
+    
+    export const DefaultInput = Template.bind({});
+    
+    DefaultInput.args = {
+      label: 'My Label',
+      placeholder: 'My Placeholder'
+    };
+    
+    DefaultInput.argTypes = {
+      label: {
+        name: 'Label'
+      },
+      placeholder: {
+        name: 'Placeholder'
+      },
+      type: {
+        name: 'Input type',
+        control: {type: 'select', options: ['text', 'password']}
+      }
+    };
     ```
-    </p>
+</p>
 </details>
+
 
 ### The Form Group Component
 
@@ -117,13 +148,22 @@ This change also needs to be reflected in the template of the component. So let�
 In order to see if our change works, we are going to add a test for this property, as well. In the file `src/app/form-group/form-group.stories.ts` add the following lines:
 
 ```diff
-storiesOf('Components | FormGroup', module)
-  .add('Default', () => ({
-    component: FormGroupComponent,
-+    props: {
-+      heading: 'This is a heading'
-+    }
-  }));
+export default {
+  title: 'Components/Form Group',
+  component: FormGroupComponent
+};
+
+const Template = (args: FormGroupComponent) => ({
+  component: FormGroupComponent,
+  props: args,
+});
+
+export const Default = Template.bind({});
+
++ Default.args = {
++   heading: 'This is a heading'
++ };
+
 
 ```
 
@@ -167,46 +207,65 @@ The container template should contain the form group and some projected content.
 _Hint: As we use other components in the template, we need to import their respective modules first._
 
 ```diff
-storiesOf('Components/FormGroup', module)
-+  .addDecorator(moduleMetadata({
-+    imports: [FormGroupModule, InputModule]
-+  }))
-  .add('Default', () => ({
--    component: FormGroupComponent,
-+    template: `
+export default {
+  title: 'Components/Form Group',
+  component: FormGroupComponent,
++  decorators: [
++    moduleMetadata({
++      imports: [InputModule, FormGroupModule]
++    })
++  ]
+};
+
+const Template = (args: FormGroupComponent) => ({
+  component: FormGroupComponent,
+  props: args,
++  template: `
 +      <app-form-group [columns]="columns" [heading]="heading">
-+        <app-input label="Username"></app-input>
-+        <app-input label="Password" type="password"></app-input>
++        <app-input [label]="label" [placeholder]="placeholder"></app-input>
++        <app-input [label]="label" [placeholder]="placeholder" type="password"></app-input>
 +      </app-form-group>
-+    `,
-    props: {
-      heading: 'This is the heading'
-    }
-  }));
++  `
+});
+
+export const Default = Template.bind({});
 ```
 
-Under the hood, this will render an Angular component containing the form group, which, in turn, contains two input components. Also, there are two input bindings that need to be handed over from the container to the actual component.
+Under the hood, this will render an Angular component containing the form group, which, in turn, contains two input components. 
+Also, there are two input bindings that need to be handed over from the container to the actual component.
 
-Lastly, we are going to use knobs to make the `heading` and `columns` values accessible.
-
-_Hint: Don't forget the decorators for knobs._
+Lastly, we are going to use Controls to make the `heading` and `columns` values accessible. 
+_(Note: In Storybook 6, using Controls for bindings in composite components is not yet possible but will be added in the future.)_
 
 ```diff
-storiesOf('Components | FormGroup', module)
-+  .addDecorator(withKnobs)
-  .add('Default', () => ({
-    template: `
+export default {
+  title: 'Components/Form Group',
+  component: FormGroupComponent,
+  decorators: [
+    moduleMetadata({
+      imports: [InputModule, FormGroupModule]
+    })
+  ]
+};
+
+const Template = (args: FormGroupComponent) => ({
+  component: FormGroupComponent,
+  props: args,
+  template: `
       <app-form-group [columns]="columns" [heading]="heading">
-        <app-input [label]="'Username'"></app-input>
-        <app-input [label]="'Password'" [type]="'password'"></app-input>
+        <app-input [label]="label" [placeholder]="placeholder"></app-input>
+        <app-input [label]="label" [placeholder]="placeholder" type="password"></app-input>
       </app-form-group>
-    `,
-    props: {
--      heading: 'This is the heading',
-+      heading: text('Heading', 'This is the heading'),
-+      columns: number('Columns', 2)
-    }
-  }));
+  `
+});
+
+export const Default = Template.bind({});
+
++ Default.args = {
++  heading: 'This is a heading',
++  columns: 2,
++  ...DefaultInput.args
++ };
 ```
 
 In Storybook, you should now see the form group, complete with a heading and two inputs. 
@@ -260,7 +319,6 @@ In Storybook, you should now see the inputs organized in a grid.
 
 ## Self-check
 
-- [x] the `FormGroupComponent` should be visible and the knobs `columns` and `heading` should be accessible.
-- [x] the amount of columns being rendered should change when the knob value is changed.
+- [x] the `FormGroupComponent` should be visible and contain two inputs.
 
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. need the solution, you can reset it by typing executing `git reset --hard origin/lab-6`_
