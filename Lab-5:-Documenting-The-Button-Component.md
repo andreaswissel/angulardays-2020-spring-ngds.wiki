@@ -1,0 +1,95 @@
+_Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-4`_
+
+As a finishing touch, let's now add some documentation to the button component.
+
+## Lab
+
+- [x] install the storybook addon docs and add it to your Storybook instance. Start with the following command:
+
+```sh
+npm i --save-dev @storybook/addon-docs
+```
+
+After that, step into `.storybook/main.js`, the main Storybook configuration file and add the following line:
+
+```
+module.exports = {
+  "stories": [
+    "../src/**/*.stories.mdx",
+    "../src/**/*.stories.@(js|jsx|ts|tsx)"
+  ],
+  "addons": [
++    "@storybook/addon-docs",
+    "@storybook/addon-links",
+    "@storybook/addon-essentials",
+  ]
+}
+```
+
+**Important:** The docs addon should always be added before the essentials-addon to function properly.
+
+Once you've added the docs addon, you can now restart the Storybook process and should be able to see the `Docs` tab at
+the top of the component area.
+
+[[lab-5-docs-added.png]]  
+
+- [x] next, let's signify to Storybook, that this story is associated with a component by adding the following line:
+
+```
+export default {
+  title: 'Components/Button',
++  component: ButtonComponent
+};
+``` 
+
+- [x] as for the last step of this lab, let's add some actual documentation to our component:
+
+```
+import {Component, Input, OnInit} from '@angular/core';
++ /**
++ * Short description about the component.
++ *
++ * ### Long description about the component - this also supports [markdown](https://en.wikipedia.org/wiki/Markdown)!
++ *
++ * **Lorem ipsum dolor sit amet**, consectetur adipiscing elit. Nullam sit amet lectus condimentum, _posuere velit id,
++ * ornare risus_. In vitae ex eu lacus hendrerit elementum non ut massa. ~~Orci varius natoque penatibus et magnis dis
++ * parturient montes~~, nascetur ridiculus mus. `Nullam vehicula lacus felis, ac aliquam nisl malesuada ac`.
++ *
++ */
+@Component({
+  selector: 'app-button',
+  templateUrl: './button.component.html',
+  styleUrls: ['./button.component.scss']
+})
+export class ButtonComponent implements OnInit {
++ /**
++   * The inner text of the button.
++   *
++   * @required
++   */
+  @Input() public label: string;
++  /** The background color of the button. */
+  @Input() public bgColor: string = '#0085FC';
++  /** The font size button of the button. */
+  @Input() public fontSize: number = 13;
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+The first, long comment serves as the general introduction to this component. You can use markdown and standard HTML to describe
+the contents and usage of your component. Also, each method and binding can be provided with a short description.
+
+[[lab-5-docs-completed.png]]
+
+**Finished ahead of time?** Feel free to play around with the docs a bit. There's many cool features to explore! :)  For example, refer to [MDX](https://storybook.js.org/docs/react/writing-docs/mdx) and [Doc Blocks](https://storybook.js.org/docs/react/writing-docs/doc-blocks)
+
+## Self-check
+
+- [x] the docs tab should be visible in Storybook
+- [x] the button component should show a description and argsTable - the table at the bottom of the DocsPage listing all inputs/outputs and methods
+
+_Hint: if you got lost, you can always check out the corresponding branch for the lab. need the solution, you can reset it by typing executing `git reset --hard origin/lab-5`_
