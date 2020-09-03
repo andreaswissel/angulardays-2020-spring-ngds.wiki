@@ -73,7 +73,7 @@ Now, you should be able to see the two new controls in Storybook's UI:
 Once you're done with this step, you'll see that the inferred input types for these controls are not optimal for the content type.
 This is why we need the `argTypes` object, to specify control types ourselves.
 
-- [x] Once again, go to `src/app/button/button.component.ts` and edit the contents as follows:
+- [x] Once again, go to `src/app/button/button.stories.ts` and edit the contents as follows:
 
 ```diff
 import {ButtonComponent} from './button.component';
