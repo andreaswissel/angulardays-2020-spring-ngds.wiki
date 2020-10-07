@@ -10,8 +10,8 @@ Let’s add a possibility to read the text from our input boxes. Adjust the temp
 
 ```diff
 <label>{{ label }}</label>
-+ <input [type]="type" [placeholder]="placeholder">
-- <input #input [type]="type" [placeholder]="placeholder">
+- <input [type]="type" [placeholder]="placeholder">
++ <input #input [type]="type" [placeholder]="placeholder">
 ```
 
 Then adjust the logic class (`src/app/input/input.component.ts`) as follows:
